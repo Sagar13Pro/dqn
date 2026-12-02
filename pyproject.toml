@@ -1,0 +1,36 @@
+[project]
+name = "dqn-assignment"
+version = "0.1.0"
+description = "DQN from scratch: GridWorld-6 and CartPole"
+readme = "README.md"
+authors = [
+    { name = "Sagar13Pro", email = "patel.sagar0713@gmail.com" }
+]
+requires-python = ">=3.12, <3.14"
+dependencies = [
+    "black>=26.10.1",
+    "gymnasium>=1.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "ruff>=0.17.6",
+    "torch>=2.15.0",
+]
+
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.ruff]
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
