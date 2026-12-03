@@ -10,6 +10,7 @@ import argparse
 import csv
 import glob
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -82,6 +83,7 @@ def gridworld_check():
 
 
 def load(variant):
+    """All CSV logs of one variant; an empty list if none exist yet."""
     runs = []
     for path in sorted(glob.glob(os.path.join(RESULTS, f"{variant}_seed*.csv"))):
         with open(path) as f:
@@ -106,6 +108,9 @@ def plot():
 
     # Part E: baseline, 5 seeds
     base = load("baseline")
+    if not base:
+        print("\n\n[INFO] No baseline CSV files found in the 'results' folder. Run the baseline first, then run plot again.")
+        sys.exit(1)
     fig, ax = plt.subplots(figsize=(7, 4))
     plot_band(ax, base, "eval_return", "baseline")
     ax.axhline(400, ls="--", c="grey", lw=1)
@@ -172,7 +177,7 @@ if __name__ == "__main__":
     sub.add_parser("plot")
 
     a = sub.add_parser("all")
-    a.add_argument("--workers", type=int, default=max(1, os.cpu_count() or 2) - 1)
+    a.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     args = p.parse_args()
 
     if args.cmd == "gridworld":

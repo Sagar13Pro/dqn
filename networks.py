@@ -12,10 +12,10 @@ class QNetwork(nn.Module):
     NO softmax:Q-values are expected returns (any scale, can be negative), not probabilities.
     """
 
-    def __init__(self, obs_dim, n_actions, hidden_layer=(64, 64)):
+    def __init__(self, obs_dim, n_actions, hidden=(64, 64)):
         super().__init__()
 
-        h1, h2 = hidden_layer
+        h1, h2 = hidden
         self.n_actions = n_actions
         self.net = nn.Sequential(
             nn.Linear(obs_dim, h1),  # input layer 6 -> 16

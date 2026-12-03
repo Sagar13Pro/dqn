@@ -86,7 +86,7 @@ def test_buffer_sample_shapes():
 
 # ---------- Part C ----------
 def test_qnetwork_has_452_params():
-    net = QNetwork(6, 4, hidden_layer=(16, 16))
+    net = QNetwork(6, 4, hidden=(16, 16))
     assert sum(p.numel() for p in net.parameters()) == 452
 
 

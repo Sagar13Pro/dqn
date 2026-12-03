@@ -39,11 +39,11 @@ def runtime_logging(cmd, log_file="logger"):
 
 def run_test():
     cmd = ["uv", "run", "python", "-u", "-m", "pytest", "-v"]
-    sys.exit(runtime_logging(cmd, "test"))
+    runtime_logging(cmd, "test")
 
 
 def run_dqn(cmd: list[str], name: str = ""):
-    sys.exit(runtime_logging(cmd, f"DQN_{name}"))
+    sys.exit(runtime_logging(cmd, f"dqn_{name}"))
 
 
 # TEST Input
@@ -57,12 +57,17 @@ print()
 dqns = list(DQN_OPTIONS)
 
 print("[INFO] What DQNs you would like to run?")
-for idx, dqn in enumerate(dqns):
-    print(f" {idx + 1}. {dqn.capitalize()}")
-dqn_choice = input("[INPUT] Choice DQNs: ")
+print()
+dqns = list(DQN_OPTIONS)
+print(f"{'Sr. No':<6} | {'Option':<21} | Command")
+print(f"{'-' * 6}-+-{'-' * 21}-+-{'-' * 40}")
+for idx, dqn in enumerate(dqns, start=1):
+    command = " ".join(DQN_OPTIONS[dqn][2:])  # drop "uv run" to keep the line short
+    print(f"{idx:<6} | {dqn:<{21}} | {command}")
 
-if not dqn_choice.isdigit() or int(dqn_choice) - 1 >= len(dqns):
-    print(f"[ERROR] Please enter a number from 0 to {len(dqns) - 1}.")
+dqn_choice = input("[INPUT] Choose a DQN option (number): ").strip()
+if not dqn_choice.isdigit() or not 1 <= int(dqn_choice) <= len(dqns):
+    print(f"\n[ERROR] Please enter a number from 1 to {len(dqns)}.")
     sys.exit(1)
 
 

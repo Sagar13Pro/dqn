@@ -118,7 +118,7 @@ def train_dqn(env_id, config, seed):
         }
         log.append(row)
         recent_losses.clear()
-        print(f"[{env_id} seed {seed}] step {step:>6}  eval {row['eval_return']:7.1f}  maxQ {mean_max_q:8.2f}  eps {eps:.2f}", flush=True)
+        print(f"[{env_id} seed {seed}]   step: {step:>6} |  eval: {row['eval_return']:7.1f} |  maxQ: {mean_max_q:10.2f} |  eps: {eps:4.2f}", flush=True)
 
     obs, _ = env.reset(seed=seed)
     ep_return = 0.0

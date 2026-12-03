@@ -22,4 +22,4 @@ tests/test_dqn.py::test_huber_minibatch_loss PASSED                      [ 85%]
 tests/test_dqn.py::test_gradient_isolation PASSED                        [ 92%]
 tests/test_dqn.py::test_hard_and_soft_update PASSED                      [100%]
 
-============================= 14 passed in 4.55s ==============================
+============================= 14 passed in 4.84s ==============================
