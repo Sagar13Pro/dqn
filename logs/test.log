@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sagar\Desktop\claude_workspace\csdp746\Assignment\dqn\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sagar\Desktop\claude_workspace\csdp746\Assignment\dqn
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.9
+collecting ... collected 14 items
+
+tests/test_dqn.py::test_value_iteration_matches_lecture PASSED           [  7%]
+tests/test_dqn.py::test_gridworld_rules PASSED                           [ 14%]
+tests/test_dqn.py::test_gridworld_pit_and_truncation PASSED              [ 21%]
+tests/test_dqn.py::test_buffer_overwrites_oldest PASSED                  [ 28%]
+tests/test_dqn.py::test_buffer_sample_shapes PASSED                      [ 35%]
+tests/test_dqn.py::test_qnetwork_has_452_params PASSED                   [ 42%]
+tests/test_dqn.py::test_linear_epsilon PASSED                            [ 50%]
+tests/test_dqn.py::test_select_action_greedy_rate PASSED                 [ 57%]
+tests/test_dqn.py::test_activity2_targets PASSED                         [ 64%]
+tests/test_dqn.py::test_activity2_truncation_bug PASSED                  [ 71%]
+tests/test_dqn.py::test_double_targets_online_chooses_target_scores PASSED [ 78%]
+tests/test_dqn.py::test_huber_minibatch_loss PASSED                      [ 85%]
+tests/test_dqn.py::test_gradient_isolation PASSED                        [ 92%]
+tests/test_dqn.py::test_hard_and_soft_update PASSED                      [100%]
+
+============================= 14 passed in 4.55s ==============================
